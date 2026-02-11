@@ -15,4 +15,10 @@ fun Order.applyDiscount(
     logger: ((String) -> Unit)? = null
 ) {
     // TODO: apply discount to each product using extension + scoped functions
+    products.forEach { product ->
+        val discounted = product.copy(price = product.price * (100 - discountPercent)/100)
+        removeProductById(product.id)
+        addProduct(discounted)
+        logger?.invoke("Applied $discountPercent discount to product with id=${product.id}")
+    }
 }
